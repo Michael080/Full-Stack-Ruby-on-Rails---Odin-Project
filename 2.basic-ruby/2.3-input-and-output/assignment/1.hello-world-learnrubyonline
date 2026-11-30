@@ -1,0 +1,2 @@
+# puts can be substituted w/ p
+p "thang"
