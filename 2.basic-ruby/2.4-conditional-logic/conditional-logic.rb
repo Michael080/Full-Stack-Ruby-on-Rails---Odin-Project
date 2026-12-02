@@ -89,6 +89,8 @@ string1.equal?(string2) # => false
 # logical operators
 #
 # symbolic vs english forms
+# NOTE: the return value of logical operators is ALWAYS the value of the 
+# NOTE: operand evaluated last
 nil || 42 # => 42
 42 && 23  # => 23
 
