@@ -158,3 +158,133 @@ a.product(b) # => [[1, 4], [1, 5], [2, 4], [2, 5], [3, 4], [3, 5]]
 # each vs map - each loop over objects via an enumerator
 # - each => original array
 # - map  => returns new array containing values returned by block
+
+
+print "\n-------------------------------------------------------------\n\n"
+#
+puts "Exercises"
+#
+print "\n1. Below we have given you an array and a number. Write a program
+   that checks to see if the number appears in the array.\n\n"
+arr = [1, 3, 5, 7, 9, 11]
+number = 3
+
+puts arr.include?(number) # => true
+
+puts
+puts "-------------------------------------------------------------"
+puts
+puts "2. What will the following programs return? What is the value of arr
+    after each?"
+puts
+
+# 2.1
+arr = ["b", "a"]
+arr = arr.product(Array(1..3)) # arr * [1, 2, 3]
+arr.first.delete(arr.first.last)
+arr # => [["b"] ["b", 2] ["b", 3] ["a", 1] ["a", 2] ["a", 3]]
+
+
+# 2.2
+arr = ["b", "a"]
+
+arr = arr.product([Array(1..3)]) # arr * [[1..3]]
+arr # => [["b", [1, 2, 3]], ["a", [1, 2, 3]]]
+
+arr.first.delete(arr.first.last)
+arr # => [["b"], ["a", [1, 2, 3]]]
+
+puts
+puts "-------------------------------------------------------------"
+puts
+
+puts "3. How do you return the word 'example' from the following array?"
+
+arr = [["test", "hello", "world"],["example", "mem"]]
+arr[1][0] # => example
+
+puts
+puts "-------------------------------------------------------------"
+puts
+
+puts "4. What does each method return in the following example?"
+
+arr = [15, 7, 18, 5, 12, 8, 5, 1]
+
+# 1. 
+puts arr.index(5) # => 3
+
+# 2. 
+# arr.index[5] # => ERROR
+
+# 3.
+arr[5] # => 8
+
+puts
+puts "-------------------------------------------------------------"
+puts
+
+puts "5. What is the value of a, b, and c in the following program?"
+
+string = "Welcome to America!"
+a = string[6] # => e
+b = string[11] # => A
+c = string[19] # => nil
+
+puts
+puts "-------------------------------------------------------------"
+puts
+
+puts "6. You run the following code..."
+puts
+
+names = ['bob', 'joe', 'susan', 'margaret']
+
+puts "names['margaret'] = 'jody' # =>"
+puts
+
+puts "TypeError: no implicit conversion of String into Integer
+  from (irb):2:in `[]='
+  from (irb):2
+  from /Users/username/.rvm/rubies/ruby-2.5.3/bin/irb:12:in `<main>'"
+puts
+
+puts "Answer: Ruby is expecting an integer value for the index as 
+  opposed to `..['margaret']`, in the error message ruby is indicating
+  that it detects a string and also that it does not implicitly convert
+  strings to ints."
+puts "The Solution: if trying to replace the value `'margaret'` w/ 
+   `'jody'`, use `pop` method then add element to array via `push`:"
+puts
+
+names.pop
+names.push('jody')
+
+puts
+puts "-------------------------------------------------------------"
+puts
+
+puts "7. Use the each_with_index method to iterate through an array
+   of your creation that prints each index and value of the array."
+puts
+
+array = ['uno', 'dos', 'tres']
+
+array.each_with_index { |value, index| puts "#{index}: #{value}" }
+
+puts
+puts "-------------------------------------------------------------"
+puts
+
+puts "8. Write a program that iterates over an array and builds a
+   new array that is the result of incrementing each value in the
+   original array by a value of 2. You should have two arrays at the
+   end of this program, The original array and the new array you've
+   created. Print both arrays to the screen using the p method
+   instead of puts."
+puts
+
+array_1 = [1, 2, 3]
+
+array_2 = array_1.map { |val| val + 2 }
+p "array_1: #{array_1}, array_2: #{array_2}"
